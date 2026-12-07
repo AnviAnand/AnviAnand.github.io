@@ -5,18 +5,22 @@ body {
   min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: #dce3d8;
-  color: #111;
+  color: #294536; /* forest green text on the sage background */
 }
 .corner {
   position: absolute;
   /* Never larger than 17x the header text size, so it stays in proportion on wide screens */
-  width: min(var(--corner-w, 30vw), calc(var(--lead) * 17));
+  width: min(var(--corner-w, 30vw), calc(var(--lead) * 17 * var(--corner-scale, 1))); /* --corner-scale: optional per-page size multiplier */
   height: auto;
   pointer-events: none;
   z-index: 0;
 }
 .corner.tl { top: 60px; left: 0; }
 .corner.br { bottom: 0; right: 0; transform: rotate(180deg); }
+/* Phones and small tablets (set by script.js): the corner art becomes a large floated picture and the text wraps around its outline */
+.wrap-corners .corner { position: static; transform: none; width: calc(50vw * var(--corner-scale, 1)); }
+.wrap-corners .corner.tl { float: left; margin: 0 0.75rem 0.25rem 0; }
+.wrap-corners .corner.br { float: right; margin: 0.25rem 0 -3rem 0.75rem; } /* sits at the very end of the page */
 nav, main, .about { position: relative; z-index: 1; }
 nav {
   --nav-bg: #294536;
@@ -35,37 +39,57 @@ nav {
   font-size: 1.1rem;
   font-weight: 600;
 }
-.dropdown { position: relative; height: 100%; display: flex; align-items: center; }
-.drop-btn {
-  background: none;
-  border: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  padding: 0.5rem 0;
+/* Menu: a three-line button that opens a sidebar on the right with "My Writing". "My Writing" opens a second column
+   to its left that lists the pages. Colours follow the menu bar (so they swap in dark mode). */
+.sidenav { display: flex; align-items: center; }
+.menu-btn {
+  background: none; border: 0; color: inherit; cursor: pointer;
+  position: relative; width: 44px; height: 44px; margin-right: -10px; /* comfortable finger-sized tap target */
 }
-.menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: -1rem;
-  min-width: calc(100% + 2rem);
-  list-style: none;
-  background: var(--nav-bg);
-  border-top: 1px solid color-mix(in srgb, var(--nav-fg) 30%, transparent);
-  border-radius: 0 0 6px 6px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-  white-space: nowrap;
+/* Three lines: same thickness, each placed on a whole pixel so none looks thinner or blurrier than another */
+.bars { position: absolute; left: 50%; top: 50%; display: block; width: 24px; height: 17px; margin: -8px 0 0 -12px; }
+.bars i { position: absolute; left: 0; width: 100%; height: 3px; border-radius: 2px; background: currentColor;
+  transition: top 0.25s ease, transform 0.25s ease, opacity 0.2s ease; }
+.bars i:nth-child(1) { top: 0; }
+.bars i:nth-child(2) { top: 7px; }
+.bars i:nth-child(3) { top: 14px; }
+.sidenav.open .bars i:nth-child(1) { top: 7px; transform: rotate(45deg); }
+.sidenav.open .bars i:nth-child(2) { opacity: 0; }
+.sidenav.open .bars i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+.panels {
+  position: fixed; top: 60px; right: 0; bottom: 0; display: flex;
+  visibility: hidden; transform: translateX(100%);
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.3);
 }
-.menu a {
-  display: block;
-  padding: 0.75rem 1rem;
-  color: inherit;
-  text-decoration: none;
-  font-weight: 500;
+.sidenav.open .panels { visibility: visible; transform: none; transition: transform 0.25s ease, visibility 0s; }
+.panel { background: var(--nav-bg); color: var(--nav-fg); overflow: hidden; font-weight: 500; }
+.panel ul { list-style: none; }
+.panel-main { width: min(200px, 46vw); }
+.panel-sub {
+  width: 0; visibility: hidden;
+  background: color-mix(in srgb, var(--nav-bg) 90%, var(--nav-fg));
+  transition: width 0.25s ease, visibility 0s linear 0.25s;
 }
-.menu a:hover, .menu a:focus { background: color-mix(in srgb, var(--nav-fg) 15%, transparent); }
-.dropdown:hover .menu, .dropdown.open .menu, .dropdown:focus-within .menu { display: block; }
+.panel-sub.open {
+  width: min(240px, 54vw); visibility: visible;
+  border-left: 1px solid color-mix(in srgb, var(--nav-fg) 25%, transparent);
+  transition: width 0.25s ease, visibility 0s;
+}
+.panel a, .side-item {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 52px; padding: 0.9rem 1.25rem;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; text-decoration: none;
+  white-space: nowrap; cursor: pointer;
+}
+.panel a:hover, .side-item:hover, .side-item[aria-expanded="true"] { background: color-mix(in srgb, var(--nav-fg) 15%, transparent); }
+.panel a:focus-visible, .side-item:focus-visible, .menu-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.panel a[aria-current="page"] { font-weight: 700; box-shadow: inset 4px 0 0 currentColor; }
+.chev.spacer { visibility: hidden; }
+.chev { display: inline-block; transition: transform 0.25s ease; }
+.side-item[aria-expanded="true"] .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .panels, .panel-sub, .bars i, .chev { transition: none; }
+}
 main {
   max-width: 800px;
   margin: 0 auto;
@@ -81,6 +105,22 @@ main p { font-size: var(--lead); margin-top: 0.75rem; line-height: 1.4; }
 }
 .about h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; }
 .about p { font-size: var(--body); line-height: 1.6; margin-top: 1rem; }
+/* bullet lists in a section (e.g. the Awards page). The dots are drawn by hand (not the browser's list marker) so they can
+   be a bigger dot that is vertically centred on the text. */
+.about ul { margin-top: 1rem; list-style: none; font-size: calc(var(--body) * 1.15); line-height: 1.6; }
+.about li { padding-left: 1.3em; text-indent: -1.3em; } /* hanging indent: wrapped lines line up under the text, not the dot */
+.about li::before {
+  content: ""; display: inline-block; box-sizing: border-box; width: 0.55em; height: 0.55em; margin-right: 0.75em;
+  border-radius: 50%; background: currentColor; vertical-align: 0.04em; text-indent: 0;
+}
+/* sub-bullets: a smaller hollow dot, tucked under the text of the bullet above */
+.about li > ul { margin-top: 0.3rem; }
+.about li li::before { width: 0.4em; height: 0.4em; background: transparent; border: 0.1em solid currentColor; vertical-align: 0.1em; }
+/* links inside a list: same colour as the text, underlined, and allowed to wrap anywhere so a long address never widens the page */
+.about li a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; word-break: break-all; } /* break-all lets a long address start right after its dot instead of dropping to the next line */
+/* phone/tablet layout: no hanging indent (a negative indent would slide under the corner art), so the dot flows with the text and wraps around the art */
+.wrap-corners .about li { padding-left: 0; text-indent: 0; }
+.wrap-corners .about li > ul { padding-left: 1.3em; }
 .cover {
   float: left;
   width: 42%;
@@ -103,6 +143,8 @@ main p { font-size: var(--lead); margin-top: 0.75rem; line-height: 1.4; }
 .about::after { content: ""; display: block; clear: both; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; }
 .logo { height: 42px; width: auto; display: block; }
+/* Logo glow: light mode has a dark green menu bar, so the glow is sage */
+.logo { filter: drop-shadow(0 0 3px rgba(220, 227, 216, 0.75)) drop-shadow(0 0 9px rgba(220, 227, 216, 0.45)); }
 main p a.read-link { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 /* Story page: the cover fills the content area below the menu bar */
 main.cover-page { max-width: none; padding: 0; }
@@ -123,10 +165,46 @@ main.cover-page { max-width: none; padding: 0; }
 .about.story .divider img { display: inline-block; max-width: 100%; height: auto; }
 /* Subtle glow so every wand stays visible: soft dark halo on the sage page, soft light halo on the green page */
 .about.story .divider img {
-  filter: drop-shadow(0 0 3px rgba(41, 69, 54, 0.55)) drop-shadow(0 0 7px rgba(41, 69, 54, 0.25));
+  filter: drop-shadow(0 0 4px rgba(41, 69, 54, 0.95)) drop-shadow(0 0 13px rgba(41, 69, 54, 0.7)) drop-shadow(0 0 26px rgba(41, 69, 54, 0.45));
+}
+/* Image glows, light mode: forest green (dark mode below uses a sage glow instead) */
+.corner { filter: drop-shadow(0 0 4px rgba(41, 69, 54, 0.9)) drop-shadow(0 0 14px rgba(41, 69, 54, 0.6)) drop-shadow(0 0 28px rgba(41, 69, 54, 0.32)); }
+.cover, .full-cover {
+  box-shadow: 0 0 0 1px rgba(41, 69, 54, 0.75), 0 0 20px rgba(41, 69, 54, 0.5), 0 0 56px rgba(41, 69, 54, 0.38), 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 @media (prefers-color-scheme: dark) {
+  /* Dark mode image polish: sage glows instead of the forest green ones above */
+  /* Wand dividers: a tighter, crisper light glow so they stay visible without looking blurry */
   .about.story .divider img {
-    filter: drop-shadow(0 0 3px rgba(220, 227, 216, 0.75)) drop-shadow(0 0 8px rgba(220, 227, 216, 0.4));
+    filter: drop-shadow(0 0 2px rgba(220, 227, 216, 0.95)) drop-shadow(0 0 8px rgba(220, 227, 216, 0.6)) drop-shadow(0 0 16px rgba(220, 227, 216, 0.35));
+  }
+  /* Book covers: a thin light rim and soft glow, because a dark shadow disappears on the dark green */
+  .cover, .full-cover {
+    box-shadow: 0 0 0 1px rgba(220, 227, 216, 0.5), 0 0 14px rgba(220, 227, 216, 0.3), 0 0 40px rgba(220, 227, 216, 0.22), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  /* Logo glow: dark mode has a light sage menu bar, so the glow is forest green */
+  .logo { filter: drop-shadow(0 0 4px rgba(41, 69, 54, 0.95)) drop-shadow(0 0 12px rgba(41, 69, 54, 0.65)); }
+  /* Corner art: a gentle light halo to lift it off the dark background, and tone down the brightest whites */
+  .corner {
+    filter: drop-shadow(0 0 3px rgba(220, 227, 216, 0.7)) drop-shadow(0 0 10px rgba(220, 227, 216, 0.4)) brightness(0.93) contrast(1.03);
   }
 }
+
+/* Keep the menu bar on one line, even on very narrow phones */
+.brand { white-space: nowrap; }
+@media (max-width: 380px) {
+  nav { padding: 0 0.75rem; gap: 0.75rem; font-size: 1rem; }
+  .logo { height: 36px; }
+}
+
+/* Q&A form */
+.ask { margin-top: 1.25rem; max-width: 40rem; }
+.ask label { display: block; font-size: var(--body); font-weight: 700; margin-bottom: 0.4rem; }
+.ask textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--body); line-height: 1.5; padding: 0.75rem; color: inherit; background: transparent; border: 2px solid currentColor; border-radius: 10px; resize: vertical; min-height: 9rem; }
+.ask textarea:focus-visible, .ask button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.ask button { margin-top: 0.5rem; font: inherit; font-size: var(--body); font-weight: 700; padding: 0.6rem 1.8rem; border-radius: 999px; border: 2px solid currentColor; cursor: pointer; background: #294536; color: #dce3d8; }
+@media (prefers-color-scheme: dark) { .ask button { background: #dce3d8; color: #294536; } }
+.ask button:disabled, .ask textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.ask-note { font-size: calc(var(--body) * 0.85) !important; opacity: 0.85; }
+#status { min-height: 1.5em; font-weight: 700; }
+.about p a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }

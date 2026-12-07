@@ -4,25 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <script>if (window.innerWidth < 900) document.documentElement.classList.add('wrap-corners');</script>
   <title>Anvi Anand</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="logo.png">
 </head>
 <body>
-  <img class="corner tl" src="corner-home.png" alt="">
-  <img class="corner br" src="corner-home.png" alt="">
+  <img class="corner tl" src="corner-home.png" width="375" height="396" alt="">
+  <img class="corner br" src="corner-home.png" width="375" height="396" alt="">
   <nav>
     <a class="brand" href="index.html"><img class="logo" src="logo.png" alt="">Anvi Anand</a>
-    <div class="dropdown">
-      <button class="drop-btn" type="button" aria-haspopup="true" aria-expanded="false">My Writing &#9662;</button>
-      <ul class="menu">
-        <li><a href="enchanted-clash.html">Enchanted Clash</a></li>
-        <li><a href="what-remains.html">What Remains</a></li>
-      </ul>
+    <div class="sidenav">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="side-panels"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <div class="panels" id="side-panels">
+        <div class="panel panel-sub" id="writing-panel">
+          <ul>
+            <li><a href="enchanted-clash.html" data-also="the-sorcerers-last-spell.html">Enchanted Clash</a></li>
+            <li><a href="what-remains.html" data-also="what-remains-sneak-peek.html">What Remains</a></li>
+          </ul>
+        </div>
+        <div class="panel panel-sub" id="activities-panel">
+          <ul>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="projects.html">Projects</a></li>
+          </ul>
+        </div>
+        <div class="panel panel-main">
+          <ul>
+            <li><button class="side-item" type="button" aria-expanded="false" aria-controls="writing-panel"><span class="chev" aria-hidden="true">&#8249;</span> My Writing</button></li>
+            <li><button class="side-item" type="button" aria-expanded="false" aria-controls="activities-panel"><span class="chev" aria-hidden="true">&#8249;</span> Activities</button></li>
+            <li><a href="qa.html"><span class="chev spacer" aria-hidden="true">&#8249;</span> Q&amp;A</a></li>
+            <li><a href="faq.html"><span class="chev spacer" aria-hidden="true">&#8249;</span> FAQ</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </nav>
   <main>
-    <h1>Welcome!</h1>
+    <h1 data-center>Welcome!</h1>
     <h2>I'm Anvi Anand!</h2>
     <p>I am aspiring to be a writer and actor.</p>
     <p>Check out the sneak peek of my book below!</p>
@@ -35,8 +54,8 @@
   </section>
   <section class="about">
     <h2>Sneak Peek</h2>
-    <img class="cover" src="book-cover.jpg" alt="Cover of What Swords Couldn't Save, Book 1 of What Remains">
-    <p>Follow 13 year old Astoria Hopkins on her journey to quell the rebellion that threatens her kingdom. Meet her brother, Theodore, her best friend, Rowan, and her unexpected accomplice, Caspian.</p>
+    <img class="cover" src="book-cover.webp" alt="Cover of What Swords Couldn't Save, Book 1 of What Remains">
+    <p>Follow 13 year old Astoria Hopkins on her journey to quell the rebellion that threatens her kingdom. Meet her brother, Theodore, her best friend, Rowan, and her unexpected accomplice, Caspian, along with some other unlikely friends.</p>
     <p>"I took my position.</p>
     <p>One step forward. A turn. A swing.</p>
     <p>The wooden blade cut through the air with a satisfying whistle. I shifted my weight, brought it around, and stepped back into position.</p>

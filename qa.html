@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>if (window.innerWidth < 900) document.documentElement.classList.add('wrap-corners');</script>
+  <title>Q&amp;A | Anvi Anand</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+  <img class="corner tl" src="corner-qa.png" width="456" height="483" alt="">
+  <img class="corner br" src="corner-qa.png" width="456" height="483" alt="">
+  <nav>
+    <a class="brand" href="index.html"><img class="logo" src="logo.png" alt="">Anvi Anand</a>
+    <div class="sidenav">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="side-panels"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <div class="panels" id="side-panels">
+        <div class="panel panel-sub" id="writing-panel">
+          <ul>
+            <li><a href="enchanted-clash.html" data-also="the-sorcerers-last-spell.html">Enchanted Clash</a></li>
+            <li><a href="what-remains.html" data-also="what-remains-sneak-peek.html">What Remains</a></li>
+          </ul>
+        </div>
+        <div class="panel panel-sub" id="activities-panel">
+          <ul>
+            <li><a href="awards.html">Awards</a></li>
+            <li><a href="projects.html">Projects</a></li>
+          </ul>
+        </div>
+        <div class="panel panel-main">
+          <ul>
+            <li><button class="side-item" type="button" aria-expanded="false" aria-controls="writing-panel"><span class="chev" aria-hidden="true">&#8249;</span> My Writing</button></li>
+            <li><button class="side-item" type="button" aria-expanded="false" aria-controls="activities-panel"><span class="chev" aria-hidden="true">&#8249;</span> Activities</button></li>
+            <li><a href="qa.html"><span class="chev spacer" aria-hidden="true">&#8249;</span> Q&amp;A</a></li>
+            <li><a href="faq.html"><span class="chev spacer" aria-hidden="true">&#8249;</span> FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <h1>Q&amp;A</h1>
+  </main>
+  <section class="about">
+    <h2>Ask me a question</h2>
+    <p>Type your question below and send it. Only I can see it, and I will answer the best ones on the <a href="faq.html">FAQ page</a>.</p>
+    <form id="ask" class="ask" novalidate>
+      <label for="q">Your question</label>
+      <textarea id="q" name="message" rows="6" required placeholder="Type your question here..."></textarea>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <p class="ask-note">Please do not include personal information such as your full name, address or phone number, and please be reasonable with message length.</p>
+      <button type="submit" id="send">Send</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="ask-note">Your question is delivered privately to me by a free form service (FormSubmit). I cannot reply to you directly, since I do not collect your name or email, so answers will be posted on the FAQ page.</p>
+  </section>
+  <script>
+    /* Where questions are delivered (FormSubmit forwards them to this inbox). While empty, the form stays closed. */
+    var QUESTION_ENDPOINT = 'https://formsubmit.co/ajax/macOS15sequoia@gmail.com';
+  </script>
+  <script src="script.js"></script>
+  <script src="qa-form.js"></script>
+</body>
+</html>
