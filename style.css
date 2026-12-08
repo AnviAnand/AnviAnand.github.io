@@ -1,3 +1,8 @@
+/* Almendra (SIL Open Font License), hosted with the site */
+@font-face { font-family: "Almendra"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/almendra.woff2) format("woff2"); }
+@font-face { font-family: "Almendra"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/almendra-italic.woff2) format("woff2"); }
+@font-face { font-family: "Almendra Display"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/almendra-display.woff2) format("woff2"); }
+
 :root { color-scheme: light dark; --body: clamp(1.2rem, 1.9vw, 1.9rem); --lead: calc(var(--body) * 1.15); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -208,3 +213,16 @@ main.cover-page { max-width: none; padding: 0; }
 .ask-note { font-size: calc(var(--body) * 0.85) !important; opacity: 0.85; }
 #status { min-height: 1.5em; font-weight: 700; }
 .about p a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Excerpt (home page) and Prologue: Almendra, with the first line of each paragraph indented */
+.excerpt p, .prologue p { font-family: "Almendra", Georgia, serif; text-indent: 1.5em; }
+.excerpt p { font-size: calc(var(--body) * 1.1); line-height: 1.55; }
+.prologue p { font-size: calc(var(--body) * 1.1); line-height: 1.65; }
+.prologue h2 { font-family: "Almendra Display", Georgia, serif; font-size: 30px; font-weight: 400; }
+.about.story.prologue h2 + p::first-letter { font-family: "Almendra Display", Georgia, serif; font-size: 30px; line-height: 1; }
+/* Scene break arrow: drawn from a mask so it always matches the text colour, in light and dark mode */
+.about.story .divider.arrow { display: block; width: min(16rem, 80%); aspect-ratio: 633 / 186; margin: 1.5rem auto; background-color: currentColor; -webkit-mask: url(dividers/arrow.png) center / contain no-repeat; mask: url(dividers/arrow.png) center / contain no-repeat; }
+/* Enchanted Clash: every paragraph indented */
+body.indent .about p { text-indent: 1.5em; }
+.prologue p.beats { text-indent: 0; }
+.prologue p.beats span { display: block; text-indent: 1.5em; } /* every short line indented, not just the first */
