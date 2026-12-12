@@ -218,8 +218,8 @@ main.cover-page { max-width: none; padding: 0; }
 .excerpt p, .prologue p { font-family: "Almendra", Georgia, serif; text-indent: 1.5em; }
 .excerpt p { font-size: calc(var(--body) * 1.1); line-height: 1.55; }
 .prologue p { font-size: calc(var(--body) * 1.1); line-height: 1.65; }
-.prologue h2 { font-family: "Almendra Display", Georgia, serif; font-size: 30px; font-weight: 400; }
-.about.story.prologue h2 + p::first-letter { font-family: "Almendra Display", Georgia, serif; font-size: 30px; line-height: 1; }
+.prologue h2 { font-family: "Almendra Display", Georgia, serif; font-size: calc(var(--body) * 2.2); font-weight: 400; } /* twice the Almendra text (body x 1.1), and grows and shrinks with it */
+.about.story.prologue h2 + p::first-letter { font-family: "Almendra Display", Georgia, serif; font-size: calc(var(--body) * 2.2); line-height: 1; }
 /* Scene break arrow: drawn from a mask so it always matches the text colour, in light and dark mode */
 .about.story .divider.arrow { display: block; width: min(16rem, 80%); aspect-ratio: 633 / 186; margin: 1.5rem auto; background-color: currentColor; -webkit-mask: url(dividers/arrow.png) center / contain no-repeat; mask: url(dividers/arrow.png) center / contain no-repeat; }
 /* Enchanted Clash: every paragraph indented */
